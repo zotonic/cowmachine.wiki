@@ -308,29 +308,51 @@ _Default_ : `[]`
 ### `charsets_provided`
 
 ```erlang
--spec charsets_provided(request()) -> {no_charset | [{Charset::binary(), Converter}], request()}
-           when Converter :: fun((iodata()) -> iodata()).
+-spec charsets_provided(request()) -> {no_charset | [ Charset::binary() ], request()}
 ```
 
-If this is anything other than the atom `no_charset`, it must be a
-list of pairs where each pair is of the form `{Charset, Converter}`
-where `Charset` is a string naming a charset and `Converter` is a
-callable function in the controller which will be called on the produced
-body in a GET and ensure that it is in `Charset`.
+If this is anything other than the atom `no_charset`, then it must be a
+list of binaries representing character sets.
+
+The controller is responsible for returning the body in the selected
+character set.
+
+Example: `[ <<"iso-8859-1">>, <<"utf-8">> ]`
 
 _Default_ : `no_charset`
 
-### `encodings_provided`
+### `content_encodings_provided`
 
 ```erlang
--spec encodings_provided(request()) -> {[{Encoding::binary(), Encoder}], request()}
+-spec content_encodings_provided(request()) -> {[ Encoding::binary() ], request()}
+```
+
+This must be a list of strings naming valid content encodings.
+The controller is responsible for the encoding of the returned body using
+the selected content encoding.
+
+Example:
+
+```erlang
+[ <<"identity">>, <<"gzip">> ]
+```
+
+_Default_ : `[ <<"identity">> ]`
+
+### `transfer_encodings_provided`
+
+```erlang
+-spec transfer_encodings_provided(request()) -> {[{Encoding::binary(), Encoder}], request()}
            when Encoder :: fun((iodata()) -> iodata()).
 ```
 
+How the content is transferred, this is handy for auto-gzip of GET-only resources.
+`identity` and `chunked` are always available to HTTP/1.1 clients.
+
 This must be a list of pairs where in each pair `Encoding` is a string
-naming a valid content encoding and `Encoder` is a callable function
+naming a valid transfer encoding and `Encoder` is a callable function
 in the controller which will be called on the produced body in a GET and
-ensure that it is so encoded. One useful setting is to have the
+ensure that it is so encoded. One possible setting is to have the
 function check on method, and on GET requests return:
 
 ```erlang
@@ -338,9 +360,10 @@ function check on method, and on GET requests return:
  {<<"gzip">>, fun(X) -> zlib:gzip(X) end}]
 ```
 
-as this is all that is needed to support gzip content encoding.
+as this is all that is needed to support gzip transfer encoding.
 
-_Default_ : `[{<<"identity">>, fun(X) -> X end}]`
+_Default_ : `[ {<<"identity">>, fun(X) -> X end} ]`
+
 
 ### `variances`
 
