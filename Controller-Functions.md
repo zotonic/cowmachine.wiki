@@ -112,11 +112,11 @@ _Default_ : `true`
 ### `is_authorized`
 
 ```erlang
--spec is_authorized(request()) -> {true | string() | halt(), request()}.
+-spec is_authorized(request()) -> {true | binary() | halt(), request()}.
 ```
 
 If this returns anything other than `true`, the response will be `401
-Unauthorized`. The `string()` return value will be used as the value
+Unauthorized`. The `binary()` return value will be used as the value
 in the `WWW-Authenticate` header, for example `Basic realm="Foobar"`.
 
 _Default_ : `true`
@@ -197,7 +197,7 @@ _Default_ : `false`
 ### `options`
 
 ```erlang
--spec options(request()) -> {[{string(), string()}], request()}.
+-spec options(request()) -> {[{binary(), binary()}], request()}.
 ```
 
 If the OPTIONS method is supported and is used, the return value of
@@ -208,15 +208,15 @@ names and values that should appear in the response.
 
 ```erlang
 -spec allowed_methods(request()) -> {[Method], request()}
-      when Method :: 'GET' | 'HEAD' | 'PUT' | 'POST' |
-                     'DELETE' | 'OPTIONS'.
+      when Method :: <<"GET">> | <<"HEAD">> | <<"PUT">> | <<"POST">> |
+                     <<"DELETE">> | <<"OPTIONS">>.
 ```
 
 If a `Method` not in this list is requested, then a `405 Method Not
 Allowed` will be sent. Note that these are all-caps and are atoms.
 (single-quoted)
 
-_Default_ : `['GET', 'HEAD']`
+_Default_ : `[ <<"GET">>, <<"HEAD">> ]`
 
 ### `delete_resource`
 
@@ -255,14 +255,14 @@ _Default_ : `false`
 ### `create_path`
 
 ```erlang
--spec create_path(request()) -> {Path::string(), request()}.
+-spec create_path(request()) -> {Path::binary(), request()}.
 ```
 
 This will be called on a POST request if `post_is_create` returns
 `true`. It is an error for this function not to produce a `Path` if
 `post_is_create` returns `true`. The `Path` returned should be a valid
 URI part following the dispatcher prefix. That `Path` will replace the
-previous one in the return value of `wrq:disp_path(ReqData)` for all
+previous one in the return value of `cowmachine_req:disp_path(Request)` for all
 subsequent controller function calls in the course of this request.
 
 ### `process_post`
@@ -278,7 +278,7 @@ process any POST requests. If it succeeds, it should return `true`.
 ### `content_types_provided`
 
 ```erlang
--spec content_types_provided(request()) -> {[{MediaType::string(), Handler::atom()}], request()}.
+-spec content_types_provided(request()) -> {[{MediaType::binary(), Handler::atom()}], request()}.
 ```
 
 This should return a list of pairs where each pair is of the form
@@ -290,17 +290,17 @@ request includes an `Accept` header with a value that does not appear
 as a first element in any of the return tuples, then a `406 Not
 Acceptable` will be sent.
 
-_Default_ : `[{"text/html", to_html}]`
+_Default_ : `[{ <<"text/html">>, to_html}]`
 
 ### `content_types_accepted`
 
 ```erlang
--spec content_types_accepted(request()) -> {[{MediaType::string(), Handler::atom()}], request()}.
+-spec content_types_accepted(request()) -> {[{MediaType::binary(), Handler::atom()}], request()}.
 ```
 
 This is used similarly to `content_types_provided`, except that it is
 for incoming resource representations -- for example, PUT requests.
-Handler functions usually want to use `wrq:req_body(ReqData)` to
+Handler functions usually want to use `cowmachine_req:req_body(Request)` to
 access the incoming request body.
 
 _Default_ : `[]`
@@ -308,7 +308,7 @@ _Default_ : `[]`
 ### `charsets_provided`
 
 ```erlang
--spec charsets_provided(request()) -> {no_charset | [{Charset::string(), Converter}], request()}
+-spec charsets_provided(request()) -> {no_charset | [{Charset::binary(), Converter}], request()}
            when Converter :: fun((iodata()) -> iodata()).
 ```
 
@@ -323,7 +323,7 @@ _Default_ : `no_charset`
 ### `encodings_provided`
 
 ```erlang
--spec encodings_provided(request()) -> {[{Encoding::string(), Encoder}], request()}
+-spec encodings_provided(request()) -> {[{Encoding::binary(), Encoder}], request()}
            when Encoder :: fun((iodata()) -> iodata()).
 ```
 
@@ -334,18 +334,18 @@ ensure that it is so encoded. One useful setting is to have the
 function check on method, and on GET requests return:
 
 ```erlang
-[{"identity", fun(X) -> X end},
- {"gzip", fun(X) -> zlib:gzip(X) end}]
+[{<<"identity">>, fun(X) -> X end},
+ {<<"gzip">>, fun(X) -> zlib:gzip(X) end}]
 ```
 
 as this is all that is needed to support gzip content encoding.
 
-_Default_ : `[{"identity", fun(X) -> X end}]`
+_Default_ : `[{<<"identity">>, fun(X) -> X end}]`
 
 ### `variances`
 
 ```erlang
--spec variances(request()) -> {[HeaderName::string()], request()}.
+-spec variances(request()) -> {[HeaderName::binary()], request()}.
 ```
 
 If this function is implemented, it should return a list of strings
@@ -397,7 +397,7 @@ _Default_ : `false`
 ### `moved_permanently`
 
 ```erlang
--spec moved_permanently(request()) -> {{true, URI::string()} | false | halt(), request()}.
+-spec moved_permanently(request()) -> {{true, URI::binary()} | false | halt(), request()}.
 ```
 
 If this returns `{true, URI}`, the client will receive a `301 Moved
@@ -408,7 +408,7 @@ _Default_ : `false`
 ### `moved_temporarily`
 
 ```erlang
--spec moved_temporarily(request()) -> {{true, URI::string()} | false | halt(), request()}.
+-spec moved_temporarily(request()) -> {{true, URI::binary()} | false | halt(), request()}.
 ```
 
 If this returns `{true, URI}`, the client will receive a `307
@@ -431,10 +431,10 @@ _Default_ : `undefined`
 ### `generate_etag`
 
 ```erlang
--spec generate_etag(request()) -> {string() | undefined, request()}.
+-spec generate_etag(request()) -> {binary() | undefined, request()}.
 ```
 
-If this returns a `string()`, it will be used for the `ETag` header
+If this returns a `binary()`, it will be used for the `ETag` header
 and for comparison in conditional requests.
 
 _Default_ : `undefined`
