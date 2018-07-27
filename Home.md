@@ -20,7 +20,7 @@ callback functions. This frees yourself from the details of the HTTP protocol.
 ## Development Resources
 
 * [[Using Cowmachine]]
-* [[Resource Functions]]
+* [[Controller Functions]]
 * [[Request Data API]]
 * [[Streamed Body]]
 
