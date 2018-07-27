@@ -291,7 +291,13 @@ request includes an `Accept` header with a value that does not appear
 as a first element in any of the return tuples, then a `406 Not
 Acceptable` will be sent.
 
-_Default_ : `[{ <<"text/html">>, to_html}]`
+The selected content type can be found with:
+
+```erlang
+cowmachine_req:resp_content_type(Request)
+```
+
+_Default_ : `[ { <<"text/html">>, to_html} ]`
 
 ### `content_types_accepted`
 
@@ -317,6 +323,12 @@ list of binaries representing character sets.
 
 The controller is responsible for returning the body in the selected
 character set.
+
+The selected character set can be found with:
+
+```erlang
+cowmachine_req:resp_chosen_charset(Request)
+```
 
 Example: `[ <<"iso-8859-1">>, <<"utf-8">> ]`
 
