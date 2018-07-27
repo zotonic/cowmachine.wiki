@@ -209,7 +209,8 @@ names and values that should appear in the response.
 ```erlang
 -spec allowed_methods(request()) -> {[Method], request()}
       when Method :: <<"GET">> | <<"HEAD">> | <<"PUT">> | <<"POST">> |
-                     <<"DELETE">> | <<"OPTIONS">>.
+                     <<"DELETE">> | <<"TRACE">> | <<"CONNECT">> |
+                     <<"OPTIONS">>.
 ```
 
 If a `Method` not in this list is requested, then a `405 Method Not
