@@ -3,7 +3,7 @@ Cowmachine
 
 *This documentation is adapted from the [webmachine](https://github.com/webmachine/webmachine/) documentation to reflect the differences with [Cowmachine](https://github.com/zotonic/cowmachine/)*
 
-Cowmachine is a webmachine implementation for Cowboy and used by [Zotonic](http://zotonic.com/).
+Cowmachine is a webmachine implementation for [Cowboy](https://github.com/ninenines/cowboy) and used by [Zotonic](http://zotonic.com/).
 
 ### Overview
 
