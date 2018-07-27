@@ -1,0 +1,31 @@
+Cowmachine
+==========
+
+*This documentation is adapted from the webmachine documentation.*
+
+Cowmachine is a webmachine implementation for Cowboy and used by [Zotonic](http://zotonic.com/).
+
+### Overview
+
+Cowmachine is an application that adds HTTP semantic awareness
+on top of the HTTP web server and protocol handler Cowboy.
+
+Cowmachine let’s you implement controllers by implementing straight forward
+callback functions. This frees yourself from the details of the HTTP protocol.
+
+## Getting Started
+
+* [[Overview]]
+
+## Development Resources
+
+* [[Using Cowmachine]]
+* [[Resource Functions]]
+* [[Request Data API]]
+* [[Streamed Body]]
+
+## Diving Deeper
+
+* [[Mechanics]]
+* [[Diagram]]
+* [[Referential Transparency]]
