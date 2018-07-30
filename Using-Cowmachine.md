@@ -4,7 +4,7 @@ Cowmachine is at Hex, in your `rebar.config` file use:
 
 ```erlang
 {deps, [
-    {cowmachine, "1.0.0"}
+    cowmachine
 ]}.
 ```
 
@@ -12,7 +12,7 @@ You can also use the direct Git url and use the development version:
 
 ```erlang
 {deps, [
-     {cowmachine, {git, "", {branch, "master"}}}
+     {cowmachine, {git, "https://github.com/zotonic/cowmachine.git", {branch, "master"}}}
 ]}.
 ```
 
@@ -35,7 +35,24 @@ execute(Req, Env) ->
                 % Examples are parsing the query args, or authentication
             end
     },
-    cowmachine:request(Controller, Req, Env, Options, ControllerRequest).
+    cowmachine:request(Controller, ControllerRequest, Env, Options).
+```
+
+Or just use the default Cowmachine middleware:
+
+```erlang
+    #{
+        middlewares => [
+            % ... add your dispatcher middlware
+            cowmachine
+        ],
+        request_timeout => 60000,
+        env => #{
+            % If no dispatcher, default to `mycontroller` as the cowmachine
+            % controller.
+            controller => mycontroller
+        }
+    }.
 ```
 
 ## Dispatching
