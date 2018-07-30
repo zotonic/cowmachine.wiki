@@ -240,7 +240,7 @@ _Default_ : `[ <<"GET">>, <<"HEAD">> ]`
 ```
 
 Called if a `Content-MD5` header is present. This callback should calculate the `md5` checksum of
-the body content. If `not_validated` is returned then cowmachine will fetch the complete body
+the request body content (i.e. *not* the response body). If `not_validated` is returned then cowmachine will fetch the complete body
 and calculate the checksum. Note that the checksum should be a binary value, not an hex encoded value.
 
 _Default_: `not_validated`
