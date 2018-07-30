@@ -28,8 +28,8 @@ Cowmachine can modify the cowboy request in your request state.
 
 ### Result
 
-The rest of this document is about the effects produced by different
-values in the `Result` term from different controller functions.
+The allowed results vary per controller function. Check the controller
+functions below to see which is expected.
 
 ## Controller Functions Types
 
