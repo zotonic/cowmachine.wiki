@@ -309,8 +309,7 @@ After this a couple of things can happen:
  2. If `cowmachine:set_resp_redirect/2` was not set, then:
     * If a `location` header was set, then a `201 Created` is returned.
     * If a response body was set, and the `multiple_choices` callback returns `false` then `200 OK`
-    * If a response body was set, and the `multiple_choices` callback returns `tue` then `300 Multiple Choices`
-      (depending the `multiple choices` callback).
+    * If a response body was set, and the `multiple_choices` callback returns `true` then `300 Multiple Choices`
     * If there is no response body set, then `204 No Content`
 
 
