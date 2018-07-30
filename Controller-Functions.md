@@ -67,18 +67,38 @@ the `Result` term. The default will be used if a controller does not
 export the function.
 
 Any function which has no description is optional and the effect of
-its return value should be evident from examining the [[Diagram]]. The
-following types are used in the descriptions below:
+its return value should be evident from examining the [[Diagram]]. 
+
+The following types are exported by `cowmachine_req` and used in the
+function definitions below:
 
 ```erlang
-%% The Request data record
--type request() :: cowboy_req:req() | tuple().
+%% The request context, either a tuple with a `cowboy_req:req()` or a `cowboy_req:req()` itself.
+-type context() :: cowboy_req:req() | tuple().
 
-%% Used in callbacks that can halt or error. See "Halting Controllers" above.
+%% Used to stop a request with a specific HTTP status code
 -type halt() :: {error, term()} | {halt, 200..599}.
 
-%% The body given by streaming responses.
--type streambody() :: {iodata(), fun(() -> streambody()) | done}.
+%% Response body, can be data, a file, device or streaming functions.
+-type resp_body() :: iolist()
+                   | {device, Size::pos_integer(), file:io_device()}
+                   | {device, file:io_device()}
+                   | {file, Size::pos_integer(), filename:filename()}
+                   | {file, filename:filename()}
+                   | {stream, streamfun()}
+                   | {stream, Size::pos_integer(), streamfun()}
+                   | {writer, writerfun()}.
+
+%% Streaming function, repeatedly called to fetch the next chunk
+-type streamfun() :: fun( () -> {streamdata(), streamfun_next()} ).
+-type streamfun_next() :: streamfun() | done.
+-type streamdata() :: iolist()
+                    | {file, pos_integer(), filename:filename()}
+                    | {file, filename:filename()}.
+
+%% Writer function, calls output function till finished
+-type writerfun() :: fun( (outputfun(), cowboy_req:req()) -> cowboy_req:req() ).
+-type outputfun() :: fun( (iolist(), IsFinal::boolean(), cowboy_req:req()) -> cowboy_req:req() ).
 ```
 
 The below are all of the supported predefined controller functions. In
@@ -524,13 +544,13 @@ this function must be by returning a modified `ReqData`.
 
 ### Body-producing function
 
-```erlang
--spec Handler(request()) -> {iodata() | {stream, streambody()} | halt(), request()}.
-```
+As seen in the `resp_body()` typespec, the body can be one of the following:
 
-This function must be named as a `Handler` by
-`content_types_provided`. The `Body` should be either an `iodata()` or
-`{stream,streambody()}`.
+ * `iolist()`
+ * filename
+ * device pid
+ * streaming function (called repeatedly for every chunk)
+ * writer function (called once, and supplied with a writer function)
 
 ### POST/PUT processing function
 
