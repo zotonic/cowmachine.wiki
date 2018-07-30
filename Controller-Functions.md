@@ -24,7 +24,7 @@ Example of such a tuple definition:
 After the `req` you can add any fields for your application.
 
 The `Context` is passed between the various functions of your controller.
-Cowmachine can modify the cowboy request in your request state.
+Cowmachine can modify the cowboy request in your request context state.
 
 ### Result
 
