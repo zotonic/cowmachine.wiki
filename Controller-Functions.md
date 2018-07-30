@@ -31,33 +31,6 @@ Cowmachine can modify the cowboy request in your request state.
 The rest of this document is about the effects produced by different
 values in the `Result` term from different controller functions.
 
-## Halting Controllers
-
-In the function list below if a function has a result type including
-`halt()`, it also has the option of returning either of the two
-following special values for `Result`:
-
-<table>
-<tr><th>Result</th><th>Effect</th></tr>
-
-<tr>
-<td><code>{error, Err::term()}</code></td>
-<td>Immediately end processing of this request, returning a
-<code>500 Internal Server Error</code> response. The response body
-will contain the <code>Err</code> term.</td>
-</tr>
-
-<tr>
-<td><code>{halt, 200..599}</code></td>
-<td>Immediately end processing of this request, returning response
-code <code>Code</code>. It is the responsibility of the controller to
-ensure that all necessary response header and body elements are filled
-in <code>Request</code> in order to make that response code
-valid.</td>
-</tr>
-
-</table>
-
 ## Controller Functions Types
 
 The following types are exported by `cowmachine_req` and used in the
@@ -101,6 +74,33 @@ As seen in the `resp_body()` typespec, the body can be one of the following:
  * device pid
  * streaming function (called repeatedly for every chunk)
  * writer function (called once, and supplied with a writer function)
+
+### Halting Controllers
+
+In the function list below if a function has a result type including
+`halt()`, it also has the option of returning either of the two
+following special values for `Result`:
+
+<table>
+<tr><th>Result</th><th>Effect</th></tr>
+
+<tr>
+<td><code>{error, Err::term()}</code></td>
+<td>Immediately end processing of this request, returning a
+<code>500 Internal Server Error</code> response. The response body
+will contain the <code>Err</code> term.</td>
+</tr>
+
+<tr>
+<td><code>{halt, 200..599}</code></td>
+<td>Immediately end processing of this request, returning response
+code <code>Code</code>. It is the responsibility of the controller to
+ensure that all necessary response header and body elements are filled
+in <code>Request</code> in order to make that response code
+valid.</td>
+</tr>
+
+</table>
 
 ### Type of POST/PUT processing function
 
