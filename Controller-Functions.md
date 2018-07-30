@@ -207,10 +207,8 @@ names and values that should appear in the response.
 ### `known_methods`
 
 ```erlang
--spec allowed_methods(request()) -> {[Method], request()}
-      when Method :: <<"GET">> | <<"HEAD">> | <<"PUT">> | <<"POST">> |
-                     <<"DELETE">> | <<"TRACE">> | <<"CONNECT">> |
-                     <<"OPTIONS">>.
+-spec allowed_methods(request()) -> {[ Method ], request()}
+      when Method :: binary().
 ```
 
 The list of all known methods. A 501 is returned if the method is not in this list.
@@ -221,10 +219,8 @@ _Default_ : `[ <<"GET">>, <<"HEAD">>, <<"POST">>, <<"PUT">>, <<"DELETE">>, <<"TR
 ### `allowed_methods`
 
 ```erlang
--spec allowed_methods(request()) -> {[Method], request()}
-      when Method :: <<"GET">> | <<"HEAD">> | <<"PUT">> | <<"POST">> |
-                     <<"DELETE">> | <<"TRACE">> | <<"CONNECT">> |
-                     <<"OPTIONS">>.
+-spec allowed_methods(request()) -> {[ Method ], request()}
+      when Method :: binary().
 ```
 
 If a `Method` not in this list is requested, then a `405 Method Not
