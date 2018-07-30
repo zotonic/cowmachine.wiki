@@ -204,6 +204,20 @@ If the OPTIONS method is supported and is used, the return value of
 this function is expected to be a list of pairs representing header
 names and values that should appear in the response.
 
+### `known_methods`
+
+```erlang
+-spec allowed_methods(request()) -> {[Method], request()}
+      when Method :: <<"GET">> | <<"HEAD">> | <<"PUT">> | <<"POST">> |
+                     <<"DELETE">> | <<"TRACE">> | <<"CONNECT">> |
+                     <<"OPTIONS">>.
+```
+
+The list of all known methods. A 501 is returned if the method is not in this list.
+Note that these are all-caps and binaries.
+
+_Default_ : `[ <<"GET">>, <<"HEAD">>, <<"POST">>, <<"PUT">>, <<"DELETE">>, <<"TRACE">>, <<"CONNECT">>, <<"OPTIONS">> ]`
+
 ### `allowed_methods`
 
 ```erlang
@@ -214,10 +228,22 @@ names and values that should appear in the response.
 ```
 
 If a `Method` not in this list is requested, then a `405 Method Not
-Allowed` will be sent. Note that these are all-caps and are atoms.
-(single-quoted)
+Allowed` will be sent. Note that these are all-caps and binaries.
 
 _Default_ : `[ <<"GET">>, <<"HEAD">> ]`
+
+
+### `validate_content_checksum`
+
+```erlang
+-spec validate_content_checksum(request()) -> {binary() | not_validated | halt(), request()}.
+```
+
+Called if a `Content-MD5` header is present. This callback should calculate the `md5` checksum of
+the body content. If `not_validated` is returned then cowmachine will fetch the complete body
+and calculate the checksum. Note that the checksum should be a binary value, not an hex encoded value.
+
+_Default_: `not_validated`
 
 ### `delete_resource`
 
