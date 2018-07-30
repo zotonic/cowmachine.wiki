@@ -5,12 +5,12 @@ This page describes all the callback functions of a controller.
 All Cowmachine controller functions are of the signature:
 
 ```erlang
-f(Request) -> {Result, Request}
+f(RequestContext) -> {Result, RequestContext}
 ```
 
-### Request 
+### Request Context
 
-The `Request` argument and return value is one of:
+The request `Context` argument and return value is one of:
 
  * A map, then it is assumed to be a `cowboy_req:req()` request map
  * A tuple, then the 2nd field must be the `cowboy_req:req()` request map
@@ -23,7 +23,7 @@ Example of such a tuple definition:
 
 After the `req` you can add any fields for your application.
 
-The `Request` is passed between the various functions of your controller.
+The `Context` is passed between the various functions of your controller.
 Cowmachine can modify the cowboy request in your request state.
 
 ### Result
@@ -110,7 +110,7 @@ behavior as described in the last two controller functions below.
 ### `service_available`
 
 ```erlang
--spec service_available(request()) -> {boolean() | halt(), request()}.
+-spec service_available(context()) -> {boolean() | halt(), context()}.
 ```
 
 This is the first function called, if needed you can perform any initialization here.
@@ -121,7 +121,7 @@ _Default_ : `true`
 ### `resource_exists`
 
 ```erlang
--spec resource_exists(request()) -> {boolean() | halt(), request()}.
+-spec resource_exists(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning non-true values will result in `404 Not Found`.
@@ -132,7 +132,7 @@ _Default_ : `true`
 ### `is_authorized`
 
 ```erlang
--spec is_authorized(request()) -> {true | binary() | halt(), request()}.
+-spec is_authorized(context()) -> {true | binary() | halt(), context()}.
 ```
 
 If this returns anything other than `true`, the response will be `401
@@ -144,7 +144,7 @@ _Default_ : `true`
 ### `forbidden`
 
 ```erlang
--spec forbidden(request()) -> {boolean() | halt(), request()}.
+-spec forbidden(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning true will result in `403 Forbidden`.
@@ -155,7 +155,7 @@ _Default_ : `false`
 ### `allow_missing_post`
 
 ```erlang
--spec allow_missing_post(request()) -> {boolean() | halt(), request()}.
+-spec allow_missing_post(context()) -> {boolean() | halt(), context()}.
 ```
 
 If the controller accepts POST requests to nonexistent resources, then
@@ -166,7 +166,7 @@ _Default_ : `false`
 ### `malformed_request`
 
 ```erlang
--spec malformed_request(request()) -> {boolean() | halt(), request()}.
+-spec malformed_request(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning true will result in `400 Bad Request`.
@@ -176,7 +176,7 @@ _Default_ : `false`
 ### `uri_too_long`
 
 ```erlang
--spec uri_too_long(request()) -> {boolean() | halt(), request()}.
+-spec uri_too_long(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning true will result in `414 Request-URI Too Long`.
@@ -187,7 +187,7 @@ _Default_ : `false`
 ### `known_content_type`
 
 ```erlang
--spec known_content_type(request()) -> {boolean() | halt(), request()}.
+-spec known_content_type(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning false will result in `415 Unsupported Media Type`.
@@ -197,7 +197,7 @@ _Default_ : `true`
 ### `valid_content_headers`
 
 ```erlang
--spec valid_content_headers(request()) -> {boolean() | halt(), request()}.
+-spec valid_content_headers(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning false will result in `501 Not Implemented`.
@@ -207,7 +207,7 @@ _Default_ : `true`
 ### `valid_entity_length`
 
 ```erlang
--spec valid_entity_length(request()) -> {boolean() | halt(), request()}.
+-spec valid_entity_length(context()) -> {boolean() | halt(), context()}.
 ```
 
 Returning false will result in `413 Request Entity Too Large`.
@@ -217,7 +217,7 @@ _Default_ : `false`
 ### `options`
 
 ```erlang
--spec options(request()) -> {[{binary(), binary()}], request()}.
+-spec options(context()) -> {[{binary(), binary()}], context()}.
 ```
 
 If the OPTIONS method is supported and is used, the return value of
@@ -227,7 +227,7 @@ names and values that should appear in the response.
 ### `known_methods`
 
 ```erlang
--spec allowed_methods(request()) -> {[ Method ], request()}
+-spec allowed_methods(context()) -> {[ Method ], context()}
       when Method :: binary().
 ```
 
@@ -239,7 +239,7 @@ _Default_ : `[ <<"GET">>, <<"HEAD">>, <<"POST">>, <<"PUT">>, <<"DELETE">>, <<"TR
 ### `allowed_methods`
 
 ```erlang
--spec allowed_methods(request()) -> {[ Method ], request()}
+-spec allowed_methods(context()) -> {[ Method ], context()}
       when Method :: binary().
 ```
 
@@ -252,7 +252,7 @@ _Default_ : `[ <<"GET">>, <<"HEAD">> ]`
 ### `validate_content_checksum`
 
 ```erlang
--spec validate_content_checksum(request()) -> {binary() | not_validated | halt(), request()}.
+-spec validate_content_checksum(context()) -> {binary() | not_validated | halt(), context()}.
 ```
 
 Called if a `Content-MD5` header is present. This callback should calculate the `md5` checksum of
@@ -264,7 +264,7 @@ _Default_: `not_validated`
 ### `delete_resource`
 
 ```erlang
--spec delete_resource(request()) -> {boolean() | halt(), request()}.
+-spec delete_resource(context()) -> {boolean() | halt(), context()}.
 ```
 
 This is called when a DELETE request should be enacted, and should
@@ -273,7 +273,7 @@ return `true` if the deletion succeeded.
 ### `delete_completed`
 
 ```erlang
--spec delete_resource(request()) -> {boolean() | halt(), request()}.
+-spec delete_resource(context()) -> {boolean() | halt(), context()}.
 ```
 
 This is only called after a successful `delete_resource` call, and
@@ -283,7 +283,7 @@ guaranteed to have finished.
 ### `post_is_create`
 
 ```erlang
--spec post_is_create(request()) -> {boolean(), request()}.
+-spec post_is_create(context()) -> {boolean(), context()}.
 ```
 
 If POST requests should be treated as a request to put content into a
@@ -298,7 +298,7 @@ _Default_ : `false`
 ### `create_path`
 
 ```erlang
--spec create_path(request()) -> {Path::binary(), request()}.
+-spec create_path(context()) -> {Path::binary(), context()}.
 ```
 
 This will be called on a POST request if `post_is_create` returns
@@ -311,7 +311,7 @@ subsequent controller function calls in the course of this request.
 ### `process_post`
 
 ```erlang
--spec process_post(request()) -> {boolean() | halt(), request()}.
+-spec process_post(context()) -> {boolean() | halt(), context()}.
 ```
 
 If `post_is_create` returns `false`, then this will be called to
@@ -332,7 +332,7 @@ After this a couple of things can happen:
 ### `content_types_provided`
 
 ```erlang
--spec content_types_provided(request()) -> {[{MediaType::binary(), Handler::atom()}], request()}.
+-spec content_types_provided(context()) -> {[{MediaType::binary(), Handler::atom()}], context()}.
 ```
 
 This should return a list of pairs where each pair is of the form
@@ -355,7 +355,7 @@ _Default_ : `[ { <<"text/html">>, to_html} ]`
 ### `content_types_accepted`
 
 ```erlang
--spec content_types_accepted(request()) -> {[{MediaType::binary(), Handler::atom()}], request()}.
+-spec content_types_accepted(context()) -> {[{MediaType::binary(), Handler::atom()}], context()}.
 ```
 
 This is used similarly to `content_types_provided`, except that it is
@@ -368,7 +368,7 @@ _Default_ : `[]`
 ### `charsets_provided`
 
 ```erlang
--spec charsets_provided(request()) -> {no_charset | [ Charset::binary() ], request()}
+-spec charsets_provided(context()) -> {no_charset | [ Charset::binary() ], context()}
 ```
 
 If this is anything other than the atom `no_charset`, then it must be a
@@ -390,7 +390,7 @@ _Default_ : `no_charset`
 ### `content_encodings_provided`
 
 ```erlang
--spec content_encodings_provided(request()) -> {[ Encoding::binary() ], request()}
+-spec content_encodings_provided(context()) -> {[ Encoding::binary() ], context()}
 ```
 
 This must be a list of strings naming valid content encodings.
@@ -412,7 +412,7 @@ _Default_ : `[ <<"identity">> ]`
 ### `transfer_encodings_provided`
 
 ```erlang
--spec transfer_encodings_provided(request()) -> {[{Encoding::binary(), Encoder}], request()}
+-spec transfer_encodings_provided(context()) -> {[{Encoding::binary(), Encoder}], context()}
            when Encoder :: fun((iodata()) -> iodata()).
 ```
 
@@ -438,7 +438,7 @@ _Default_ : `[ {<<"identity">>, fun(X) -> X end} ]`
 ### `variances`
 
 ```erlang
--spec variances(request()) -> {[HeaderName::binary()], request()}.
+-spec variances(context()) -> {[HeaderName::binary()], context()}.
 ```
 
 If this function is implemented, it should return a list of strings
@@ -453,7 +453,7 @@ _Default_ : `[]`
 ### `is_conflict`
 
 ```erlang
--spec is_conflict(request()) -> {boolean(), request()}.
+-spec is_conflict(context()) -> {boolean(), context()}.
 ```
 
 If this returns `true`, the client will receive a `409 Conflict`.
@@ -463,7 +463,7 @@ _Default_ : `false`
 ### `multiple_choices`
 
 ```erlang
--spec multiple_choices(request()) -> {boolean() | halt(), request()}.
+-spec multiple_choices(context()) -> {boolean() | halt(), context()}.
 ```
 
 If this returns `true`, then it is assumed that multiple
@@ -477,7 +477,7 @@ _Default_ : `false`
 ### `previously_existed`
 
 ```erlang
--spec previously_existed(request()) -> {boolean() | halt(), request()}.
+-spec previously_existed(context()) -> {boolean() | halt(), context()}.
 ```
 
 If this returns `true`, the `moved_permanently` and
@@ -490,7 +490,7 @@ _Default_ : `false`
 ### `moved_permanently`
 
 ```erlang
--spec moved_permanently(request()) -> {{true, URI::binary()} | false | halt(), request()}.
+-spec moved_permanently(context()) -> {{true, URI::binary()} | false | halt(), context()}.
 ```
 
 If this returns `{true, URI}`, the client will receive a `301 Moved
@@ -501,7 +501,7 @@ _Default_ : `false`
 ### `moved_temporarily`
 
 ```erlang
--spec moved_temporarily(request()) -> {{true, URI::binary()} | false | halt(), request()}.
+-spec moved_temporarily(context()) -> {{true, URI::binary()} | false | halt(), context()}.
 ```
 
 If this returns `{true, URI}`, the client will receive a `307
@@ -513,7 +513,7 @@ _Default_ : `false`
 ### `last_modified`
 
 ```erlang
--spec last_modified(request()) -> {calendar:datetime() | undefined, request()}.
+-spec last_modified(context()) -> {calendar:datetime() | undefined, context()}.
 ```
 
 If this returns a `datetime()`, it will be used for the
@@ -524,7 +524,7 @@ _Default_ : `undefined`
 ### `generate_etag`
 
 ```erlang
--spec generate_etag(request()) -> {binary() | undefined, request()}.
+-spec generate_etag(context()) -> {binary() | undefined, context()}.
 ```
 
 If this returns a `binary()`, it will be used for the `ETag` header
@@ -535,7 +535,7 @@ _Default_ : `undefined`
 ### `finish_request`
 
 ```erlang
--spec finish_request(request()) -> {Result::any(), request()}.
+-spec finish_request(context()) -> {Result::any(), context()}.
 ```
 
 This function, if exported, is called just before the final response
@@ -555,7 +555,7 @@ As seen in the `resp_body()` typespec, the body can be one of the following:
 ### POST/PUT processing function
 
 ```erlang
--spec Handler(request()) -> {true | halt(), request()}.
+-spec Handler(context()) -> {true | halt(), context()}.
 ```
 
 This function must be named as a `Handler` by `content_types_accepted`
