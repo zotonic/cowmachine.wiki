@@ -381,6 +381,10 @@ This must be a list of strings naming valid content encodings.
 The controller is responsible for the encoding of the returned body using
 the selected content encoding.
 
+For *identity* and *gzip* the function `cowmachine_req:encode_content/2` can be used
+to encode the content using the selected content encoding. Provide the content as the
+first argument and the Request as the second, the encoded content will be returned.
+
 Example:
 
 ```erlang
