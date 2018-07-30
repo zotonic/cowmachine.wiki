@@ -301,6 +301,18 @@ subsequent controller function calls in the course of this request.
 If `post_is_create` returns `false`, then this will be called to
 process any POST requests. If it succeeds, it should return `true`.
 
+After this a couple of things can happen:
+
+
+ 1. If `cowmachine:set_resp_redirect/2` was set then a `303 See Other` is returned.
+    The `location` header should be set using either `set_resp_redirect/2` or `set_resp_header`.
+ 2. If `cowmachine:set_resp_redirect/2` was not set, then:
+    * If a `location` header was set, then a `201 Created` is returned.
+    * If a response body was set, and the `multiple_choices` callback returns `false` then `200 OK`
+    * If a response body was set, and the `multiple_choices` callback returns `tue` then `300 Multiple Choices`
+      (depending the `multiple choices` callback).
+    * If there is no response body set, then `204 No Content`
+
 
 ### `content_types_provided`
 
