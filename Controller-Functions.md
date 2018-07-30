@@ -58,19 +58,10 @@ valid.</td>
 
 </table>
 
-## Controller Functions
-
-There are over 30 controller functions you can define, but any of them
-can be omitted as they have reasonable defaults. Each function is
-described below, showing the default and allowed values that may be in
-the `Result` term. The default will be used if a controller does not
-export the function.
-
-Any function which has no description is optional and the effect of
-its return value should be evident from examining the [[Diagram]]. 
+## Controller Functions Types
 
 The following types are exported by `cowmachine_req` and used in the
-function definitions below:
+controller function definitions below:
 
 ```erlang
 %% The request context, either a tuple with a `cowboy_req:req()` or a `cowboy_req:req()` itself.
@@ -101,7 +92,38 @@ function definitions below:
 -type outputfun() :: fun( (iolist(), IsFinal::boolean(), cowboy_req:req()) -> cowboy_req:req() ).
 ```
 
-The below are all of the supported predefined controller functions. In
+### The response body and body producing functions
+
+As seen in the `resp_body()` typespec, the body can be one of the following:
+
+ * `iolist()`
+ * filename
+ * device pid
+ * streaming function (called repeatedly for every chunk)
+ * writer function (called once, and supplied with a writer function)
+
+### Type of POST/PUT processing function
+
+```erlang
+-spec Handler(context()) -> {true | halt(), context()}.
+```
+
+This function must be named as a `Handler` by `content_types_accepted`
+and will be called when the request is PUT or when the request is POST
+and `post_is_create` returns `true`.
+
+## Controller Functions
+
+There are over 30 controller functions you can define, but any of them
+can be omitted as they have reasonable defaults. Each function is
+described below, showing the default and allowed values that may be in
+the `Result` term. The default will be used if a controller does not
+export the function.
+
+Any function which has no description is optional and the effect of
+its return value should be evident from examining the [[Diagram]]. 
+
+Below are all of the supported predefined controller functions. In
 addition to whichever of these a controller wishes to use, it also must
 export all of the functions named in the return values of the
 `content_types_provided` and `content_types_accepted` functions, with
@@ -541,23 +563,3 @@ _Default_ : `undefined`
 This function, if exported, is called just before the final response
 is constructed and sent. The `Result` is ignored, so any effect of
 this function must be by returning a modified `ReqData`.
-
-### Body-producing function
-
-As seen in the `resp_body()` typespec, the body can be one of the following:
-
- * `iolist()`
- * filename
- * device pid
- * streaming function (called repeatedly for every chunk)
- * writer function (called once, and supplied with a writer function)
-
-### POST/PUT processing function
-
-```erlang
--spec Handler(context()) -> {true | halt(), context()}.
-```
-
-This function must be named as a `Handler` by `content_types_accepted`
-and will be called when the request is PUT or when the request is POST
-and `post_is_create` returns `true`.
