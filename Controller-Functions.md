@@ -63,6 +63,13 @@ controller function definitions below:
 %% Writer function, calls output function till finished
 -type writerfun() :: fun( (outputfun(), cowboy_req:req()) -> cowboy_req:req() ).
 -type outputfun() :: fun( (iolist(), IsFinal::boolean(), cowboy_req:req()) -> cowboy_req:req() ).
+
+
+%% Media types for accepted and provided content types
+-type media_type() :: binary()
+                    | {binary(), binary(), list( {binary(), binary()} )}
+                    | {binary(), binary()}
+                    | {binary(), list( {binary(), binary()} )}
 ```
 
 ### The response body and body producing functions
@@ -285,12 +292,7 @@ _Default_: `not_validated`
 
 ### `delete_resource`
 
-```erlang
--spec delete_resource(context()) -> {boolean() | halt(), context()}.
-```
-
-This is called when a DELETE request should be enacted, and should
-return `true` if the deletion succeeded.
+This callback has been removed, use `process` instead.
 
 ### `delete_completed`
 
@@ -330,17 +332,33 @@ URI part following the dispatcher prefix. That `Path` will replace the
 previous one in the return value of `cowmachine_req:disp_path(Request)` for all
 subsequent controller function calls in the course of this request.
 
-### `process_post`
+### `process`
 
 ```erlang
--spec process_post(context()) -> {boolean() | halt(), context()}.
+-spec process(Method, BodyContentType, ResultContentType, context()) ->
+        {boolean() | resp_body() | halt(), context()}
+   when BodyContentType :: binary() | undefined,
+        ResultContentType :: binary(),
+        Method :: binary().
 ```
+
+Process a request. Called for all methods, except `OPTIONS`.
+
+The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `<<"text/plain">>`. If no request body is present, then the `BodyContentType` is `undefined`.
+
+The `ResultContentType` is the content-type negotiated using the `Accept` request header and the `content_types_provided` callback. This is also a simple content type without options.
+
+With this callback it is possible to easily match a combination of request method, content-type of the incoming data, and the negotiated outgoing data.
+
+Processing functions usually want to use `cowmachine_req:req_body(Context)` to
+access the incoming request body.
+
+#### POST requests
 
 If `post_is_create` returns `false`, then this will be called to
 process any POST requests. If it succeeds, it should return `true`.
 
 After this a couple of things can happen:
-
 
  1. If `cowmachine:set_resp_redirect/2` was set then a `303 See Other` is returned.
     The `location` header should be set using either `set_resp_redirect/2` or `set_resp_header`.
@@ -350,17 +368,21 @@ After this a couple of things can happen:
     * If a response body was set, and the `multiple_choices` callback returns `true` then `300 Multiple Choices`
     * If there is no response body set, then `204 No Content`
 
+#### DELETE requests
+
+This is called when a DELETE request should be enacted, and should
+return `true` if the deletion succeeded, false if not.
+
+A returned body is handled as `true` value.
+
 
 ### `content_types_provided`
 
 ```erlang
--spec content_types_provided(context()) -> {[{MediaType::binary(), Handler::atom()}], context()}.
+-spec content_types_provided(context()) -> {[ MediaType::media_type() ], context()}.
 ```
 
-This should return a list of pairs where each pair is of the form
-`{MediaType, Handler}` where `MediaType` is a string of content-type
-format and the `Handler` is an atom naming the function which can
-provide a resource representation in that media type. Content
+This should return a list of media types. Content
 negotiation is driven by this return value. For example, if a client
 request includes an `Accept` header with a value that does not appear
 as a first element in any of the return tuples, then a `406 Not
@@ -372,18 +394,16 @@ The selected content type can be found with:
 cowmachine_req:resp_content_type(Request)
 ```
 
-_Default_ : `[ { <<"text/html">>, to_html} ]`
+_Default_ : `[ <<"text/html">> ]`
 
 ### `content_types_accepted`
 
 ```erlang
--spec content_types_accepted(context()) -> {[{MediaType::binary(), Handler::atom()}], context()}.
+-spec content_types_accepted(context()) -> {[ MediaType::media_type() ], context()}.
 ```
 
 This is used similarly to `content_types_provided`, except that it is
 for incoming resource representations -- for example, PUT requests.
-Handler functions usually want to use `cowmachine_req:req_body(Request)` to
-access the incoming request body.
 
 _Default_ : `[]`
 
