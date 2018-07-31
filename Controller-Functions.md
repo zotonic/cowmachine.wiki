@@ -106,7 +106,9 @@ As seen in the `resp_body()` typespec, the body can be one of the following:
 ### POST requests
 
 If `post_is_create` returns `false`, then this will be called to
-process any POST requests. If it succeeds, it should return `true`.
+process any POST requests. 
+
+If POST processing succeeds without content, then `process` should return `true`.
 
 After this a couple of things can happen:
 
