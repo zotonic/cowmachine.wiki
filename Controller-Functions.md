@@ -69,20 +69,63 @@ controller function definitions below:
 -type media_type() :: binary()
                     | {binary(), binary(), list( {binary(), binary()} )}
                     | {binary(), binary()}
-                    | {binary(), list( {binary(), binary()} )}
+                    | {binary(), list( {binary(), binary()} )}.
 ```
 
-### The response body and body producing functions
+## Request processing function: `process`
+
+```erlang
+-spec process(Method, BodyContentType, ResultContentType, context()) ->
+        {boolean() | resp_body() | halt(), context()}
+   when BodyContentType :: binary() | undefined,
+        ResultContentType :: binary(),
+        Method :: binary().
+```
+
+Process a request. Called for all methods, except `OPTIONS`.
+
+The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `<<"text/plain">>`. If no request body is present, then the `BodyContentType` is `undefined`.
+
+The `ResultContentType` is the content-type negotiated using the `Accept` request header and the `content_types_provided` callback. This is also a simple content type without options.
+
+With this callback it is possible to easily match a combination of request method, content-type of the incoming data, and the negotiated outgoing data.
+
+Processing functions usually want to use `cowmachine_req:req_body(Context)` to
+access the incoming request body.
+
+### Response body
 
 As seen in the `resp_body()` typespec, the body can be one of the following:
 
- * `iolist()`
+ * `iodata()`
  * filename
  * device pid
  * streaming function (called repeatedly for every chunk)
  * writer function (called once, and supplied with a writer function)
 
-### Halting Controllers
+### POST requests
+
+If `post_is_create` returns `false`, then this will be called to
+process any POST requests. If it succeeds, it should return `true`.
+
+After this a couple of things can happen:
+
+ 1. If `cowmachine:set_resp_redirect/2` was set then a `303 See Other` is returned.
+    The `location` header should be set using either `set_resp_redirect/2` or `set_resp_header`.
+ 2. If `cowmachine:set_resp_redirect/2` was not set, then:
+    * If a `location` header was set, then a `201 Created` is returned.
+    * If a response body was set, and the `multiple_choices` callback returns `false` then `200 OK`
+    * If a response body was set, and the `multiple_choices` callback returns `true` then `300 Multiple Choices`
+    * If there is no response body set, then `204 No Content`
+
+### DELETE requests
+
+This is called when a DELETE request should be enacted, and should
+return `true` if the deletion succeeded, false if not.
+
+A returned body is handled as `true` value.
+
+## Halting Controllers
 
 In the function list below if a function has a result type including
 `halt()`, it also has the option of returning either of the two
@@ -108,16 +151,6 @@ valid.</td>
 </tr>
 
 </table>
-
-### Type of POST/PUT processing function
-
-```erlang
--spec Handler(context()) -> {true | halt(), context()}.
-```
-
-This function must be named as a `Handler` by `content_types_accepted`
-and will be called when the request is PUT or when the request is POST
-and `post_is_create` returns `true`.
 
 ## Controller Functions
 
@@ -331,49 +364,6 @@ This will be called on a POST request if `post_is_create` returns
 URI part following the dispatcher prefix. That `Path` will replace the
 previous one in the return value of `cowmachine_req:disp_path(Request)` for all
 subsequent controller function calls in the course of this request.
-
-### `process`
-
-```erlang
--spec process(Method, BodyContentType, ResultContentType, context()) ->
-        {boolean() | resp_body() | halt(), context()}
-   when BodyContentType :: binary() | undefined,
-        ResultContentType :: binary(),
-        Method :: binary().
-```
-
-Process a request. Called for all methods, except `OPTIONS`.
-
-The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `<<"text/plain">>`. If no request body is present, then the `BodyContentType` is `undefined`.
-
-The `ResultContentType` is the content-type negotiated using the `Accept` request header and the `content_types_provided` callback. This is also a simple content type without options.
-
-With this callback it is possible to easily match a combination of request method, content-type of the incoming data, and the negotiated outgoing data.
-
-Processing functions usually want to use `cowmachine_req:req_body(Context)` to
-access the incoming request body.
-
-#### POST requests
-
-If `post_is_create` returns `false`, then this will be called to
-process any POST requests. If it succeeds, it should return `true`.
-
-After this a couple of things can happen:
-
- 1. If `cowmachine:set_resp_redirect/2` was set then a `303 See Other` is returned.
-    The `location` header should be set using either `set_resp_redirect/2` or `set_resp_header`.
- 2. If `cowmachine:set_resp_redirect/2` was not set, then:
-    * If a `location` header was set, then a `201 Created` is returned.
-    * If a response body was set, and the `multiple_choices` callback returns `false` then `200 OK`
-    * If a response body was set, and the `multiple_choices` callback returns `true` then `300 Multiple Choices`
-    * If there is no response body set, then `204 No Content`
-
-#### DELETE requests
-
-This is called when a DELETE request should be enacted, and should
-return `true` if the deletion succeeded, false if not.
-
-A returned body is handled as `true` value.
 
 
 ### `content_types_provided`
