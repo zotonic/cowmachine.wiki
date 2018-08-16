@@ -1,6 +1,6 @@
 ## REST Toolkit
 
-Cowmachine is not like the web frameworks you're used to. You can call
+Webmachine and Cowmachine are not like the web frameworks you're used to. You can call
 Cowmachine a REST toolkit if you like, and we won't argue with
 you. Written in Erlang, Cowmachine is an application layer that adds 
 server-side HTTP semantic awareness on top the HTTP web server and protocol
@@ -9,7 +9,7 @@ and clean way to connect that to your application‘s behavior.
 
 ## Controllers
 
-A Webmachine application is a set of controllers, each of which is a set
+A Cowmachine application is a set of controllers, each of which is a set
 of [[functions|Controller Functions]] over the state of the
 a resource. We really mean functions here, not object-methods,
 infinite-server-loops, or any other such construction. This aspect of
