@@ -26,6 +26,14 @@ After the `req` you can add any fields for your application.
 The `Context` is passed between the various functions of your controller.
 Cowmachine can modify the cowboy request in your request context state.
 
+### Controller Options
+
+The `controller_options` passed by the dispatcher can be accessed using:
+
+    cowmachine_req:controller_options(Context) -> proplists:proplist().
+
+More information about [dispatching and controller options|Mechanics#dispatch].
+
 ### Result
 
 The allowed results vary per controller function. Check the controller
