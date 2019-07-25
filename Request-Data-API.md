@@ -1,11 +1,11 @@
 ## Request Data
 
 This is documentation of the Cowmachine Request Data API as embodied
-by the `webmachine_req` module. This module is the means by which resources
+by the `webmachine_req` module. This module is the means by which controllers
 access and manipulate the state of the request they are handling.
 
-Given that all Cowmachine resource functions have the following
-signature:
+Given that all [[Cowmachine controller functions|Controller Functions] have
+the following signature:
 
 ```erlang
 f(Context) -> {Result, Context}
@@ -84,9 +84,9 @@ A couple of nonstandard types are assumed here:
         <tr>
             <td><tt>disp_path(context()) -&gt; binary()</tt></td>
             <td>
-                The "local" path of the resource URI; the part after any prefix used in [[dispatching|Dispatch]].
+                The "local" path of the dispatched URI; the part after any prefix used in [[dispatching|Dispatch]].
                 Of the three path accessors, this is the one you usually want. This is also the one that will change after
-                create_path is called in your [[resource functions|Resource Functions]].
+                create_path is called in your [[controller functions|Controller Functions]].
             </td>
         </tr>
         <tr>
