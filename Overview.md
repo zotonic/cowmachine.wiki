@@ -10,8 +10,8 @@ and clean way to connect that to your application‘s behavior.
 ## Controllers
 
 A Cowmachine application is a set of controllers, each of which is a set
-of [[functions|Controller Functions]] over the state of the
-a resource. We really mean functions here, not object-methods,
+of [[functions|Controller Functions]] over the state of the controller.
+We really mean functions here, not object-methods,
 infinite-server-loops, or any other such construction. This aspect of
 Cowmachine is one of the reasons why Cowmachine applications are
 relatively easy to understand and extend.
