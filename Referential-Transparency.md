@@ -25,7 +25,9 @@ the Cowboy request.
 
 Example:
 
-    -record(mycontext, { Req :: cowboy_req:req(), foo, bar, etc }.
+```erlang
+-record(mycontext, { Req :: cowboy_req:req(), foo, bar, etc }.
+```
 
 This record option is used by Zotonic, where the context contains
 information about the vhost being used and other Zotonic specific
@@ -35,8 +37,10 @@ controllers are called then the request must be defined.
 If you don't use your own record then you can use the following
 functions to access metadata in the cowboy request:
 
-    NewContext = cowmachine_req:set_metadata(Key, Value, Context)
-    SomeTerm = cowmachine_req:get_metadata(Key, Context)
+```erlang
+NewContext = cowmachine_req:set_metadata(Key, Value, Context)
+SomeTerm = cowmachine_req:get_metadata(Key, Context)
+```
 
 The `get_metadata` will return `undefined` for undefined keys.
 
