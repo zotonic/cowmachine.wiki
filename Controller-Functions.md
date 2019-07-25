@@ -122,7 +122,7 @@ After this a couple of things can happen:
 
 ### DELETE requests
 
-This is called when a DELETE request should be enacted, and should
+The process function is called when a DELETE request should be enacted, and should
 return `true` if the deletion succeeded, false if not.
 
 A returned body is handled as `true` value.
@@ -188,7 +188,10 @@ _Default_ : `true`
 -spec resource_exists(context()) -> {boolean() | halt(), context()}.
 ```
 
-Returning non-true values will result in `404 Not Found`.
+Returning non-true values will result in `404 Not Found`. If this function
+returns `false` then the callback `previously_existed` will be called to
+determine if `401 Gone` should be returned. If the resource previously existed
+then a new location can be returned in `moved_temporarily` or `moved_permanently`.
 
 _Default_ : `true`
 
