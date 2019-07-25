@@ -16,21 +16,30 @@ Cowmachine through to the HTTP Response.
 Dispatching is mapping an incoming HTTP request to a controller.
 
 Cowmachine is Cowboy middleware that handles the request _after_
-dispatching the request. For this the dispatcher _MUST_ set the
+dispatching the request. The dispatcher _MUST_ set the
 `controller` option in the `Env` passed by the Cowboy middleware.
 
-Optionally the middleware before Cowmachine can also set the
+Optionally the dispatcher middleware before Cowmachine can also set the
 following `Env` values:
 
  * `controller_options` a proplist with options for the controller
  * `site` a term describing the current vhost
  * `context` an initialized context record without the current req
-   (cowmachine will update the req element)
+   (Cowmachine will set the req element)
 
 The `controller_options` has one (optional) property that is interpreted
 by Cowmachine:
 
  * `http_status_code` an integer forcing the HTTP response status
+
+All other option properties are ignored by Cowmachine.
+
+The current controller and controller options can be fetched using:
+
+    cowmachine_req:controller(Context) -> module().
+    cowmachine_req:controller_options(Context) -> proplists:proplist().
+
+The controller options default to the empty list `[]`.
 
 ## Error handling
 
@@ -40,7 +49,7 @@ If a controller function:
  * return with an http status >= 500, or
  * throws the exception `{stop_request, HttpStatusCode, Reason}`
 
-then the request is redone using with the `controller_http_error` controller.
+then the request is redone with the `controller_http_error` controller.
 
 The error controller should render a result depending on the
 negotiated response content type.
