@@ -99,11 +99,11 @@ A couple of nonstandard types are assumed here:
         </tr>
         <tr>
             <td><tt>path_info(atom(),context()) -&gt; 'undefined', binary()</tt></td>
-            <td>Looks up a binding as described in [[dispatch configuration</Dispatching]].</
+            <td>Looks up a binding as described in [[dispatching|Dispatch]].</td>
         </tr>
         <tr>
             <td><tt>path_info(context()) -&gt; any()</tt></td>
-            <td>The dictionary of bindings as described in [[dispatch configuration</Dispatching]].</
+            <td>The dictionary of bindings as described in [[dispatching|Dispatch]].</
         </tr>
         <tr>
             <td><tt>path_tokens(context()) -&gt; list()</tt></td>
