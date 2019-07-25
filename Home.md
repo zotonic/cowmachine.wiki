@@ -27,5 +27,5 @@ callback functions. This frees yourself from the details of the HTTP protocol.
 ## Diving Deeper
 
 * [[Mechanics]]
-* [[Diagram]]
-* [[Referential Transparency]]
+* [[HTTP Flow Diagram|Diagram]]
+* [[Referential Transparency and Application State|Referential Transparency]]
