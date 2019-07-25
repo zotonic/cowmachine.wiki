@@ -35,12 +35,33 @@ directly, without calling `cowmachine_req` functions.
 
 A couple of nonstandard types are assumed here:
 
-| Type             | Description                                            |
-|------------------+--------------------------------------------------------|
-| `binary()`       | a binary containing data in the expected character set |
-| `context()`      | record (see above) or a `cowboy_req:req()` map         |
-| `streambody()`   | A Cowmachine [[streamed body format|Streamed Body]]    |
-| `headers()`      | a structure used in Cowboy for HTTP header storage     |
+<table>
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>`binary()`</td>
+            <td>a binary containing data in the expected character set</td>
+        </tr>
+        <tr>
+            <td>`context()`</td>
+            <td>record (see above) or a `cowboy_req:req()` map</td>
+        </tr>
+        <tr>
+            <td>`streambody()`</td>
+            <td>A Cowmachine [[streamed body format|Streamed Body]]</td>
+        </tr>
+        <tr>
+            <td>`headers()`</td>
+            <td>a structure used in Cowboy for HTTP header storage</td>
+        </tr>
+    </tbody>
+</table>
+
 
 ## Functions
 
