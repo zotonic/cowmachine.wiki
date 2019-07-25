@@ -36,8 +36,10 @@ All other option properties are ignored by Cowmachine.
 
 The current controller and controller options can be fetched using:
 
-    cowmachine_req:controller(Context) -> module().
-    cowmachine_req:controller_options(Context) -> proplists:proplist().
+```erlang
+cowmachine_req:controller(Context) -> module().
+cowmachine_req:controller_options(Context) -> proplists:proplist().
+```
 
 The controller options default to the empty list `[]`.
 
