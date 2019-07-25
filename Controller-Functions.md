@@ -84,7 +84,7 @@ controller function definitions below:
 
 Process a request. Called for all methods, except `OPTIONS`.
 
-The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `{<<"text”>>, <<“plain">>, []}`. If no request body is present, then the `BodyContentType` is `undefined`.
+The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `{<<"text">>, <<“plain">>, [ {<<"charset">>, <<"plain">>} ]}`. If no request body is present, then the `BodyContentType` is `undefined`.
 
 The `ResultContentType` is the content-type negotiated using the `Accept` request header and the `content_types_provided` callback. This is also a simple content type without options.
 
