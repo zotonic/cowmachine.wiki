@@ -30,7 +30,9 @@ Cowmachine can modify the cowboy request in your request context state.
 
 The `controller_options` passed by the dispatcher can be accessed using:
 
-    cowmachine_req:controller_options(Context) -> proplists:proplist().
+```erlang
+cowmachine_req:controller_options(Context) -> proplists:proplist().
+```
 
 More information about [[dispatching and controller options|Mechanics#dispatch]].
 
