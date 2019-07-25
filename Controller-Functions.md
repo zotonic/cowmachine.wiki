@@ -577,4 +577,4 @@ _Default_ : `undefined`
 
 This function, if exported, is called just before the final response
 is constructed and sent. The `Result` is ignored, so any effect of
-this function must be by returning a modified `ReqData`.
+this function must be by returning a modified context.
