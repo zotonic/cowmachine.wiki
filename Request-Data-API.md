@@ -45,11 +45,11 @@ A couple of nonstandard types are assumed here:
     <tbody>
         <tr>
             <td><tt>context()</tt></td>
-            <td>record (see above) or a `cowboy_req:req()` map</td>
+            <td>record (see above) or a <tt>cowboy_req:req()</tt> map</td>
         </tr>
         <tr>
             <td><tt>streambody()</tt></td>
-            <td>A Cowmachine [[streamed body format</Streamed Body]]</td>
+            <td>A Cowmachine [[streamed body format|Streamed Body]]</td>
         </tr>
         <tr>
             <td><tt>headers()</tt></td>
@@ -111,7 +111,7 @@ A couple of nonstandard types are assumed here:
         </tr>
         <tr>
             <td><tt>get_req_header(binary(),context()) -&gt; 'undefined', binary()</tt></td>
-            <td>Look up the value of an incoming request header. The header must be lower case (example: `<<"content-type">>`)</td>
+            <td>Look up the value of an incoming request header. The header must be lower case (example: <tt>&lt;&lt;"content-type"&gt;&gt;</tt>)</td>
         </tr>
         <tr>
             <td><tt>req_headers(context()) -&gt; mochiheaders()</tt></td>
@@ -198,7 +198,7 @@ The functions for (nondestructive) modification of `context()` terms are:
         </tr>
         <tr>
             <td><tt>set_resp_headers([{binary(),binary()}],context()) -&gt; context()</tt></td>
-            <td>Given a list of two-tuples of {headername,value}, set those outgoing response headers.</td>
+            <td>Given a list of two-tuples of <tt>{headername,value}</tt>, set those outgoing response headers.</td>
         </tr>
         <tr>
             <td><tt>remove_resp_header(binary(),context()) -&gt; context()</tt></td>
