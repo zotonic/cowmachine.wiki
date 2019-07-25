@@ -25,12 +25,12 @@ defined and usefully constrained.
 
 ## Referential Transparency
 
-For most Cowmachine applications, most of the functions are quite
+For most Cowmachine controllers, most of the functions are quite
 small and isolated. One of the nice effects of this is that a quick
 reading of a controller will give you an understanding of the
 application, its Web behavior, and the relationship between
-them. Since these functions are usually [[referentially transparent|Referential Transparency]], Cowmachine
-applications can be quite easy to test. There's no need for mock
+them. Since these functions are usually [[referentially transparent|Referential Transparency]], 
+Cowmachine controllers can be quite easy to test. There's no need for mock
 objects, fake database connections, or any other wastes of time when
 you can write tests against each component of your application in
 terms of the input and output to various functions.
