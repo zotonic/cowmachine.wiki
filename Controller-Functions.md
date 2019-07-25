@@ -422,7 +422,7 @@ cowmachine_req:resp_chosen_charset(Request)
 
 Example: `[ <<"iso-8859-1">>, <<"utf-8">> ]`
 
-_Default_ : `no_charset, and for textual content-types `[ <<“utf-8”>> ]`
+_Default_ : `no_charset`, and for textual content-types `[ <<“utf-8”>> ]`
 
 ### `content_encodings_provided`
 
