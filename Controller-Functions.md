@@ -77,14 +77,14 @@ controller function definitions below:
 ```erlang
 -spec process(Method, BodyContentType, ResultContentType, context()) ->
         {boolean() | resp_body() | halt(), context()}
-   when BodyContentType :: binary() | undefined,
-        ResultContentType :: binary(),
+   when BodyContentType :: media_type() | undefined,
+        ResultContentType :: media_type(),
         Method :: binary().
 ```
 
 Process a request. Called for all methods, except `OPTIONS`.
 
-The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `<<"text/plain">>`. If no request body is present, then the `BodyContentType` is `undefined`.
+The `BodyContentType` is the main mime type of the `Content-Type` request header. For example, for `Content-Type: text/plain; charset=utf-8` this will be `{<<"text”>>, <<“plain">>, []}`. If no request body is present, then the `BodyContentType` is `undefined`.
 
 The `ResultContentType` is the content-type negotiated using the `Accept` request header and the `content_types_provided` callback. This is also a simple content type without options.
 
@@ -335,9 +335,9 @@ This callback has been removed, use `process` instead.
 -spec delete_resource(context()) -> {boolean() | halt(), context()}.
 ```
 
-This is only called after a successful `delete_resource` call, and
-should return `false` if the deletion was accepted but cannot yet be
-guaranteed to have finished.
+This is only called for DELETE requests after a successful `process` call
+and should return `false` if the deletion was accepted but cannot yet
+be guaranteed to have finished.
 
 ### `post_is_create`
 
@@ -364,8 +364,8 @@ This will be called on a POST request if `post_is_create` returns
 `true`. It is an error for this function not to produce a `Path` if
 `post_is_create` returns `true`. The `Path` returned should be a valid
 URI part following the dispatcher prefix. That `Path` will replace the
-previous one in the return value of `cowmachine_req:disp_path(Request)` for all
-subsequent controller function calls in the course of this request.
+previous one in the return value of `cowmachine_req:disp_path(Request)`
+for all subsequent controller function calls in the course of this request.
 
 
 ### `content_types_provided`
@@ -386,7 +386,7 @@ The selected content type can be found with:
 cowmachine_req:resp_content_type(Request)
 ```
 
-_Default_ : `[ <<"text/html">> ]`
+_Default_ : `[ {<<"text”>>, <<“html">>, []} ]`
 
 ### `content_types_accepted`
 
@@ -395,7 +395,7 @@ _Default_ : `[ <<"text/html">> ]`
 ```
 
 This is used similarly to `content_types_provided`, except that it is
-for incoming resource representations -- for example, PUT requests.
+for incoming resource representations -- for example, PUT and POST requests.
 
 _Default_ : `[]`
 
@@ -419,7 +419,7 @@ cowmachine_req:resp_chosen_charset(Request)
 
 Example: `[ <<"iso-8859-1">>, <<"utf-8">> ]`
 
-_Default_ : `no_charset`
+_Default_ : `no_charset, and for textual content-types `[ <<“utf-8”>> ]`
 
 ### `content_encodings_provided`
 
