@@ -26,16 +26,25 @@ Cowmachine can be called from your Cowboy middleware:
 execute(Req, Env) ->
     % Replace below with your own controller module
     Controller = mycontroller,
-    ControllerRequest = Req,
+    Env1 = Env#{
+        cowmachine_controller => Controller,
+        cowmachine_controller_options => []
+    },
+    Context = #{
+        controller => Controller,
+        cowreq => Req,
+        cowenv => Env1
+    },
     % Set options for the cowmachine and handle the request
     Options = #{
         on_welformed =>
             fun(Ctx) ->
                 % Perform anything after well-formedness check of your request
                 % Examples are parsing the query args, or authentication
+                Ctx
             end
     },
-    cowmachine:request(Controller, ControllerRequest, Env, Options).
+    cowmachine:request(Context, Options).	
 ```
 
 Or just use the default Cowmachine middleware:
@@ -50,7 +59,7 @@ Or just use the default Cowmachine middleware:
         env => #{
             % If no dispatcher, default to `mycontroller` as the cowmachine
             % controller.
-            controller => mycontroller
+            cowmachine_controller => mycontroller
         }
     }.
 ```
