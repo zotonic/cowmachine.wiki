@@ -304,7 +304,7 @@ names and values that should appear in the response.
 ### `known_methods`
 
 ```erlang
--spec allowed_methods(context()) -> {[ Method ], context()}
+-spec known_methods(context()) -> {[ Method ], context()}
       when Method :: binary().
 ```
 
