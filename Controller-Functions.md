@@ -396,7 +396,7 @@ Acceptable` will be sent.
 The selected content type can be found with:
 
 ```erlang
-cowmachine_req:resp_content_type(Request)
+cowmachine_req:resp_content_type(Context)
 ```
 
 _Default_ : `[ {<<"text”>>, <<“html">>, []} ]`
@@ -427,7 +427,7 @@ character set.
 The selected character set can be found with:
 
 ```erlang
-cowmachine_req:resp_chosen_charset(Request)
+cowmachine_req:resp_chosen_charset(Context)
 ```
 
 Example: `[ <<"iso-8859-1">>, <<"utf-8">> ]`
